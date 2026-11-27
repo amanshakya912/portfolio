@@ -6,9 +6,23 @@ import Skills from "./components/Skills";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
-import { BrowserRouter } from "react-router";
+import { BrowserRouter, Routes, Route } from "react-router";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 import { OceanDivingCanvas, WaterRippleOverlay } from "./components/OceanEffects";
+import PrivacyPolicyOPBR from "./components/PrivacyPolicyOPBR";
+
+const Home = () => (
+  <>
+    <Header />
+    <HomeScreen />
+    <About />
+    <Education />
+    <Skills />
+    <Experience />
+    <Projects />
+    <Contact />
+  </>
+);
 
 const App = () => {
   return (
@@ -89,14 +103,13 @@ const App = () => {
           }
         `}</style>
 
-        <Header />
-        <HomeScreen />
-        <About />
-        <Education />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Contact />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/privacy/opbr-companion" element={<PrivacyPolicyOPBR />} />
+          <Route path="/privacy" element={<PrivacyPolicyOPBR />} />
+          <Route path="/opbr-companion/privacy" element={<PrivacyPolicyOPBR />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
       </BrowserRouter>
       <ScrollToTopButton />
     </>

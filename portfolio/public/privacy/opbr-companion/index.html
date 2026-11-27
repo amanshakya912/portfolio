@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <title>Privacy Policy - OPBR Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #030712;
+      color: #f1f5f9;
+      font-family: 'Karla', sans-serif;
+      line-height: 1.65;
+      padding: 0;
+    }
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(3, 7, 18, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(30, 58, 138, 0.5);
+    }
+    .nav-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .back-link {
+      color: #22d3ee;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover {
+      color: #67e8f9;
+    }
+    .brand {
+      font-family: 'Cormorant', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      letter-spacing: 0.05em;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem 1.5rem;
+    }
+    .header-card {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(30, 58, 138, 0.6);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(8, 51, 68, 0.8);
+      color: #22d3ee;
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+    h1 {
+      font-family: 'Cormorant', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .meta {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+    .meta strong {
+      color: #cbd5e1;
+    }
+    .section-card {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(30, 58, 138, 0.4);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-family: 'Cormorant', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #67e8f9;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    p {
+      color: #cbd5e1;
+      margin-bottom: 0.85rem;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+    ul {
+      list-style-position: inside;
+      color: #cbd5e1;
+      margin-left: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .perm-item {
+      background: rgba(3, 7, 18, 0.6);
+      border: 1px solid rgba(30, 58, 138, 0.5);
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      color: #94a3b8;
+    }
+    .disclaimer-box {
+      background: rgba(3, 7, 18, 0.75);
+      border: 1px solid rgba(30, 58, 138, 0.6);
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      font-size: 0.875rem;
+      color: #94a3b8;
+    }
+    .contact-card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(8, 47, 73, 0.4) 100%);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 1rem;
+      padding: 1.75rem;
+    }
+    .contact-link {
+      color: #22d3ee;
+      text-decoration: none;
+    }
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav-bar">
+    <div class="nav-container">
+      <a href="/" class="back-link">← Back to Portfolio</a>
+      <div class="brand">ADTS</div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="header-card">
+      <div class="badge">Official Privacy Policy</div>
+      <h1>Privacy Policy for OPBR Companion</h1>
+      <p class="meta"><strong>Developer:</strong> Aman Shakya (ADTS) &nbsp;|&nbsp; <strong>Effective Date:</strong> November 2026</p>
+    </div>
+
+    <section class="section-card">
+      <h2>1. Overview</h2>
+      <p><strong>OPBR Companion</strong> ("the App") is an informational companion utility developed by <strong>Aman Shakya (ADTS)</strong> for players of One Piece Bounty Rush. We respect and prioritize your personal privacy.</p>
+      <p>This Privacy Policy explains how our application handles user data. To state clearly and plainly: <strong>OPBR Companion does not collect, store, sell, or transmit any personal information or sensitive user data.</strong></p>
+    </section>
+
+    <section class="section-card">
+      <h2>2. Information Collection and Use</h2>
+      <ul>
+        <li><strong>No Personal Data:</strong> We do not ask for, collect, track, or share any Personally Identifiable Information (such as names, email addresses, phone numbers, location data, or device identifiers).</li>
+        <li><strong>No Accounts or Registration:</strong> You do not need an account, password, or login to use any feature of OPBR Companion.</li>
+        <li><strong>Offline-First Operation:</strong> The entire character catalog, medal databases, traits, skill data, and calculation tools are stored locally on your device within the app bundle. The app does not require a persistent internet connection to provide full functionality.</li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2>3. Local Device Storage</h2>
+      <p>Any user preferences—such as favorite characters, saved medal sets, custom filters, or custom team builds—are saved <strong>strictly locally on your device</strong> using standard operating system local storage (e.g., SharedPreferences).</p>
+      <p>This data remains entirely on your device, is never uploaded to any remote server or external database, and is automatically erased if you uninstall the application or clear application data.</p>
+    </section>
+
+    <section class="section-card">
+      <h2>4. Device Permissions</h2>
+      <p>OPBR Companion does not require or request sensitive device permissions. Specifically:</p>
+      <div class="perm-grid">
+        <div class="perm-item">❌ No Location access</div>
+        <div class="perm-item">❌ No Camera or Mic access</div>
+        <div class="perm-item">❌ No Contacts or Phone access</div>
+        <div class="perm-item">❌ No Storage media inspection</div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>5. Third-Party Services and Analytics</h2>
+      <p>OPBR Companion does not integrate third-party advertising networks (e.g., Google AdMob), third-party analytics trackers (e.g., Google Analytics, Firebase Analytics), or data brokers. No browsing behavior or device telemetry is collected or sold.</p>
+    </section>
+
+    <section class="section-card">
+      <h2>6. Children's Privacy</h2>
+      <p>OPBR Companion is designed as a general-audience informational utility. We do not knowingly collect personal information from children under the age of 13 (or under 16 in certain jurisdictions). Because our app collects zero personal data from any user, no child's personal information is ever obtained or processed.</p>
+    </section>
+
+    <section class="section-card">
+      <h2>7. Intellectual Property &amp; Fair Use Disclaimer</h2>
+      <div class="disclaimer-box">
+        <p><strong>ONE PIECE</strong> and <strong>ONE PIECE Bounty Rush</strong> are registered trademarks and copyrights of Eiichiro Oda, Shueisha, Toei Animation, and Bandai Namco Entertainment Inc.</p>
+        <p style="margin-top: 0.5rem;"><strong>OPBR Companion</strong> is an unofficial, fan-made reference guide and calculator intended solely for informational, non-commercial, and educational purposes under fair use.</p>
+        <p style="margin-top: 0.5rem;">This application and its developer, <strong>Aman Shakya (ADTS)</strong>, are not affiliated with, endorsed, sponsored, or specifically approved by Bandai Namco Entertainment Inc., Shueisha, or Toei Animation.</p>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>8. Changes to this Privacy Policy</h2>
+      <p>We may occasionally update our Privacy Policy to reflect future application updates or legal requirements. Any modifications will be posted directly to this URL and will take effect immediately upon posting.</p>
+    </section>
+
+    <section class="contact-card">
+      <h2>9. Contact Information</h2>
+      <p>If you have any questions, feedback, or suggestions regarding this Privacy Policy or OPBR Companion, please feel free to reach out:</p>
+      <div style="margin-top: 0.75rem; font-size: 0.9rem; color: #cbd5e1;">
+        <p><strong>Developer:</strong> Aman Shakya (ADTS)</p>
+        <p><strong>Email:</strong> <a href="mailto:amanshakya9912@gmail.com" class="contact-link">amanshakya9912@gmail.com</a></p>
+        <p><strong>Location:</strong> Lalitpur, Nepal</p>
+        <p><strong>GitHub:</strong> <a href="https://github.com/amanshakya912" target="_blank" rel="noopener noreferrer" class="contact-link">github.com/amanshakya912</a></p>
+      </div>
+    </section>
+
+    <div class="footer">
+      © <script>document.write(new Date().getFullYear())</script> Aman Shakya (ADTS). All rights reserved.
+    </div>
+  </main>
+
+</body>
+</html>
