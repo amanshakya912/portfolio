@@ -174,7 +174,7 @@ const PrivacyPolicyOPBR = () => {
               If you have any questions, feedback, or suggestions regarding this Privacy Policy or OPBR Companion, please feel free to reach out:
             </p>
             <div className="space-y-2 text-sm text-blue-200">
-              <p><strong>Developer:</strong> Aman Shakya (ADTS)</p>
+              <p><strong>Developer:</strong> Aman Shakya</p>
               <p>
                 <strong>Email:</strong>{" "}
                 <a href="mailto:amanshakya9912@gmail.com" className="text-cyan-400 hover:underline">
@@ -198,7 +198,7 @@ const PrivacyPolicyOPBR = () => {
 
           {/* Footer note */}
           <div className="pt-6 text-center text-xs text-blue-300">
-            © {new Date().getFullYear()} Aman Shakya (ADTS). All rights reserved.
+            © {new Date().getFullYear()} Aman Shakya. All rights reserved.
           </div>
         </motion.div>
       </main>
