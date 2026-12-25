@@ -50,6 +50,7 @@ const experiences: Experience[] = [
     company: "Green Tick Nepal Pvt. Ltd.",
     duration: "July 2025 - Present",
     responsibilities: [
+      "Developed, deployed, and maintain GKavach Next-Gen SIEM.",
       "Maintained and enhanced the Dark Web Monitoring (DWM) website, implementing new features and improvements.",
       "Deployed and added new functionalities to the DWM mobile application using Kotlin.",
       "Identified and fixed security vulnerabilities reported through VAPT, strengthening application and website security.",
@@ -58,7 +59,7 @@ const experiences: Experience[] = [
 ];
 
 const Experience = () => {
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState<number | null>(0);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import HomeScreen from "./components/HomeScreen";
 import Header from "./components/Header";
 import About from "./components/About";
@@ -6,15 +7,24 @@ import Skills from "./components/Skills";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
+import DepthMeter from "./components/DepthMeter";
 import { BrowserRouter, Routes, Route } from "react-router";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 import { OceanDivingCanvas, WaterRippleOverlay } from "./components/OceanEffects";
-import PrivacyPolicyOPBR from "./components/PrivacyPolicyOPBR";
-import NotFound from "./components/NotFound";
+
+const PrivacyPolicyOPBR = lazy(() => import("./components/PrivacyPolicyOPBR"));
+const NotFound = lazy(() => import("./components/NotFound"));
+
+const RouteFallback = () => (
+  <div className="min-h-screen bg-blue-950 flex items-center justify-center">
+    <div className="w-8 h-8 rounded-full border-2 border-cyan-400/30 border-t-cyan-300 animate-spin" />
+  </div>
+);
 
 const Home = () => (
   <>
     <Header />
+    <DepthMeter />
     <HomeScreen />
     <About />
     <Education />
@@ -31,7 +41,6 @@ const App = () => {
       <BrowserRouter>
         <OceanDivingCanvas />
         <WaterRippleOverlay />
-        {/* <DepthMeter /> */}
 
         <style>{`
           .water-ripple {
@@ -104,13 +113,15 @@ const App = () => {
           }
         `}</style>
 
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/privacy/opbr-companion" element={<PrivacyPolicyOPBR />} />
-          <Route path="/privacy" element={<PrivacyPolicyOPBR />} />
-          <Route path="/opbr-companion/privacy" element={<PrivacyPolicyOPBR />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/privacy/opbr-companion" element={<PrivacyPolicyOPBR />} />
+            <Route path="/privacy" element={<PrivacyPolicyOPBR />} />
+            <Route path="/opbr-companion/privacy" element={<PrivacyPolicyOPBR />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </BrowserRouter>
       <ScrollToTopButton />
     </>

@@ -16,7 +16,7 @@ const DepthMeter = () => {
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: 2, duration: 0.8 }}
       className="fixed right-4 md:right-6 top-1/2 -translate-y-1/2 z-50
-        flex flex-col items-center gap-3 hidden md:flex select-none"
+        hidden md:flex flex-col items-center gap-3 select-none pointer-events-none"
     >
       <div className="relative w-1 h-44 rounded-full bg-white/[0.06] overflow-visible">
         <motion.div

@@ -1,10 +1,13 @@
 import ocean from "../assets/ocean.mp4";
+import oceanPoster from "../assets/ocean-poster.jpg";
 import resume from "../assets/AmanShakyaCV.pdf";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
+import { faDownload } from "@fortawesome/free-solid-svg-icons";
 
 const HomeScreen = () => {
+  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const videoScale = useTransform(scrollYProgress, [0, 0.3], [1, 1.15]);
   const textY = useTransform(scrollYProgress, [0, 0.5], [0, -80]);
@@ -14,12 +17,25 @@ const HomeScreen = () => {
   return (
     <div className="relative overflow-hidden h-screen w-full z-40">
       <motion.div style={{ scale: videoScale }} className="absolute inset-0 will-change-transform">
-        <video
-          autoPlay loop muted playsInline
-          className="w-full h-full object-cover"
-        >
-          <source src={ocean} type="video/mp4" />
-        </video>
+        {prefersReducedMotion ? (
+          <img
+            src={oceanPoster}
+            alt=""
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster={oceanPoster}
+            preload="metadata"
+            className="w-full h-full object-cover"
+          >
+            <source src={ocean} type="video/mp4" />
+          </video>
+        )}
       </motion.div>
 
       <motion.div
@@ -42,7 +58,7 @@ const HomeScreen = () => {
                 : 'radial-gradient(circle, rgba(100,200,255,0.08) 0%, transparent 70%)',
               filter: 'blur(30px)',
             }}
-            animate={{
+            animate={prefersReducedMotion ? undefined : {
               x: [0, 40 + i * 10, -25, 0],
               y: [0, -25, 15, 0],
               scale: [1, 1.2, 0.9, 1],
@@ -95,14 +111,15 @@ const HomeScreen = () => {
           className="flex gap-5 mt-6"
         >
           {[
-            { icon: faGithub, href: "https://github.com/amanshakya912" },
-            { icon: faLinkedin, href: "https://linkedin.com/in/amanshakya912" },
+            { icon: faGithub, href: "https://github.com/amanshakya912", label: "GitHub profile" },
+            { icon: faLinkedin, href: "https://linkedin.com/in/amanshakya912", label: "LinkedIn profile" },
           ].map((s, i) => (
             <motion.a
               key={i}
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={s.label}
               whileHover={{ y: -3, scale: 1.15 }}
               whileTap={{ scale: 0.9 }}
               className="w-10 h-10 rounded-full bg-blue-950/15 backdrop-blur-sm
@@ -115,28 +132,51 @@ const HomeScreen = () => {
           ))}
         </motion.div>
 
-        <motion.a
-          href={resume}
-          download="AmanShakyaCV.pdf"
+        <motion.div
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.6 }}
-          whileHover={{
-            scale: 1.05,
-            boxShadow: '0 0 40px rgba(34,211,238,0.3), 0 8px 30px rgba(0,0,0,0.2)',
-          }}
-          whileTap={{ scale: 0.97 }}
-          className="mt-10 font-karla bg-blue-950/90 backdrop-blur-sm text-white
-            text-lg px-8 py-4 rounded-full cursor-pointer
-            border border-cyan-400/20
-            shadow-[0_4px_25px_rgba(0,0,0,0.25)]
-            hover:border-cyan-400/40 transition-all duration-300
-            relative overflow-hidden group"
+          className="mt-10 flex items-center gap-3"
         >
-          <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent
-            translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
-          <span className="relative z-10">View Resume</span>
-        </motion.a>
+          <motion.a
+            href={resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{
+              scale: 1.05,
+              boxShadow: '0 0 40px rgba(34,211,238,0.3), 0 8px 30px rgba(0,0,0,0.2)',
+            }}
+            whileTap={{ scale: 0.97 }}
+            className="font-karla bg-blue-950/90 backdrop-blur-sm text-white
+              text-lg px-8 py-4 rounded-full cursor-pointer
+              border border-cyan-400/20
+              shadow-[0_4px_25px_rgba(0,0,0,0.25)]
+              hover:border-cyan-400/40 transition-all duration-300
+              relative overflow-hidden group"
+          >
+            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent
+              translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+            <span className="relative z-10">View Resume</span>
+          </motion.a>
+
+          <motion.a
+            href={resume}
+            download="AmanShakyaCV.pdf"
+            aria-label="Download Resume PDF"
+            title="Download Resume"
+            whileHover={{
+              scale: 1.08,
+              boxShadow: '0 0 30px rgba(34,211,238,0.3), 0 6px 20px rgba(0,0,0,0.2)',
+            }}
+            whileTap={{ scale: 0.95 }}
+            className="w-14 h-14 rounded-full bg-blue-950/90 backdrop-blur-sm text-cyan-300
+              hover:text-white border border-cyan-400/20 hover:border-cyan-400/50
+              shadow-[0_4px_25px_rgba(0,0,0,0.25)]
+              flex items-center justify-center transition-all duration-300 cursor-pointer"
+          >
+            <FontAwesomeIcon icon={faDownload} className="text-base" />
+          </motion.a>
+        </motion.div>
       </motion.div>
 
       <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-blue-400 via-blue-400/50 to-transparent pointer-events-none" />

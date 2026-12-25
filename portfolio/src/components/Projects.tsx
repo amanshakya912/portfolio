@@ -1,37 +1,18 @@
-import { useState, useRef } from "react";
-import { faGithub } from "@fortawesome/free-brands-svg-icons";
+import { lazy, Suspense, useState, useRef } from "react";
+import { faGithub, faGooglePlay } from "@fortawesome/free-brands-svg-icons";
 import { faExternalLink, faEye } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { motion, useInView } from "framer-motion";
-import { Dialog } from "@headlessui/react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/swiper-bundle.css";
-import { Navigation } from "swiper/modules";
-import login1 from "../assets/login.jpg";
-import reg1 from "../assets/reg.jpg";
-import hp from "../assets/hp.jpg";
-import hp1 from "../assets/hp1.jpg";
-import hp2 from "../assets/hp2.jpg";
-import hp3 from "../assets/hp3.jpg";
-import ca1 from "../assets/ca1.jpg";
-import ca2 from "../assets/ca2.jpg";
-import ca2_1 from "../assets/ca2_1.jpg";
-import ca3 from "../assets/ca3.jpg";
-import ca4 from "../assets/ca4.jpg";
-import ca4_1 from "../assets/ca4_1.jpg";
-import ca5 from "../assets/ca5.jpg";
-import ba1 from "../assets/ba1.jpg";
-import ba2 from "../assets/ba2.jpg";
-import pd1 from "../assets/pd.jpg";
-import pd2 from "../assets/pd2.jpg";
-import pd3 from "../assets/pd3.jpg";
+
+const ProjectScreenshotModal = lazy(() => import("./ProjectScreenshotModal"));
 
 interface Project {
   name: string;
   description: string;
   website?: string;
+  playStore?: string;
   github?: string;
-  screenshots?: string[];
+  galleryId?: string;
 }
 
 const projects: Record<string, Project[]> = {
@@ -39,28 +20,49 @@ const projects: Record<string, Project[]> = {
     {
       name: "OPBR Companion",
       description: "A companion app for the game One Piece: Bounty Rush.",
-      website: "https://play.google.com/store/apps/details?id=com.adts.opbr_companion",
+      playStore:
+        "https://play.google.com/store/apps/details?id=com.adts.opbr_companion",
     },
     {
       name: "Online Auction System (MERN)",
-      description: "An online auction platform implementing a price prediction algorithm.",
+      description:
+        "An online auction platform implementing a price prediction algorithm.",
       website: "https://online-auction-system-tjot.vercel.app/",
       github: "https://github.com/amanshakya912/online-auction-system",
     },
     {
       name: "Online Auction App (React Native)",
-      description: "A mobile auction system built with React Native & TypeScript.",
+      description:
+        "A mobile auction system built with React Native & TypeScript.",
       github: "https://github.com/amanshakya912/oas-app",
-      screenshots: [login1, reg1, hp, hp1, hp2, hp3, ca1, ca2, ca2_1, ca3, ca4, ca4_1, ca5, ba1, ba2, pd1, pd2, pd3],
+      galleryId: "oas-app",
     },
   ],
   "Professional Projects": [
-    { name: "GKavach DWM", description: "Dark Web Monitoring website built using Django and Next.js", website: "https://dwm.gkavach.com/" },
-    { name: "GKavach DWM (Mobile)", description: "Dark Web Monitoring mobile application built using Flutter", website: "https://play.google.com/store/apps/details?id=com.gkavach.gkavach_dwm" },
-    { name: "Lion's Club", description: "A social club website developed using React and Laravel.", website: "https://ktmudaya.org/" },
+    {
+      name: "GKavach DWM",
+      description: "Dark Web Monitoring website built using Django and Next.js.",
+      website: "https://dwm.gkavach.com/",
+    },
+    {
+      name: "GKavach DWM (Mobile)",
+      description:
+        "Dark Web Monitoring mobile application built using Flutter and Kotlin.",
+      playStore:
+        "https://play.google.com/store/apps/details?id=com.gkavach.gkavach_dwm",
+    },
+    {
+      name: "Lion's Club",
+      description: "A social club website developed using React and Laravel.",
+      website: "https://ktmudaya.org/",
+    },
     // { name: "Hope Fertility & Diagnostics", description: "Doctor booking and appointment website built using Next.js and Laravel.", website: "https://hopefd.com.np/" },
-    { name: "Siddhartha Cable Car", description: "Website for Siddhartha Cable Car built in Laravel framework.", website: "https://siddharthacablecar.com.np/" },
-    { name: "Patan Museum Festivals", description: "Festivals Calendar website built using React", website: "https://www.patanmuseum.gov.np/museum-calendar/" },
+    {
+      name: "Siddhartha Cable Car",
+      description:
+        "Website for Siddhartha Cable Car built in Laravel framework.",
+      website: "https://siddharthacablecar.com.np/",
+    },
   ],
 };
 
@@ -99,12 +101,14 @@ const Projects = () => {
         <div className="flex justify-center gap-6 mb-10 font-karla">
           {Object.keys(projects).map((tab) => (
             <button
+              type="button"
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`relative px-4 py-2 text-lg transition-all cursor-pointer
-                ${activeTab === tab
-                  ? "text-cyan-300 after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:bg-gradient-to-r after:from-cyan-300 after:to-blue-400"
-                  : "text-blue-200 hover:text-white"
+                ${
+                  activeTab === tab
+                    ? "text-cyan-300 after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:bg-gradient-to-r after:from-cyan-300 after:to-blue-400"
+                    : "text-blue-200 hover:text-white"
                 }`}
             >
               {tab}
@@ -115,7 +119,7 @@ const Projects = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 font-karla">
           {projects[activeTab].map((proj, index) => (
             <motion.div
-              key={index}
+              key={`${activeTab}-${index}`}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -124,11 +128,15 @@ const Projects = () => {
               className="relative rounded-2xl p-px
                 bg-gradient-to-br from-blue-400/30 via-cyan-300/10 to-transparent"
             >
-              <div className="relative h-full rounded-2xl bg-blue-950/85
+              <div
+                className="relative h-full rounded-2xl bg-blue-950/85
                 backdrop-blur-lg border border-blue-800/50
-                p-6 flex flex-col text-center">
-                <div className="absolute inset-0 rounded-2xl opacity-0 hover:opacity-100 transition
-                  bg-gradient-to-tr from-cyan-400/10 via-transparent to-transparent" />
+                p-6 flex flex-col text-center"
+              >
+                <div
+                  className="absolute inset-0 rounded-2xl opacity-0 hover:opacity-100 transition
+                  bg-gradient-to-tr from-cyan-400/10 via-transparent to-transparent pointer-events-none"
+                />
 
                 <h4 className="text-xl font-semibold text-blue-100 mb-2 relative z-10">
                   {proj.name}
@@ -137,15 +145,30 @@ const Projects = () => {
                   {proj.description}
                 </p>
 
-                <div className="flex justify-center gap-6 mt-auto text-lg relative z-10">
+                {/* Action links */}
+                <div className="flex flex-wrap justify-center items-center gap-4 mt-auto text-sm relative z-10">
+                  {proj.playStore && (
+                    <a
+                      href={proj.playStore}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${proj.name} on Google Play`}
+                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 hover:text-white transition cursor-pointer"
+                    >
+                      <FontAwesomeIcon icon={faGooglePlay} />
+                      <span>Play Store</span>
+                    </a>
+                  )}
                   {proj.website && (
                     <a
                       href={proj.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-cyan-300 transition cursor-pointer"
+                      aria-label={`Open ${proj.name} live site`}
+                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-cyan-400/20 border border-white/10 hover:border-cyan-400/35 text-blue-100 hover:text-cyan-200 transition cursor-pointer"
                     >
                       <FontAwesomeIcon icon={faExternalLink} />
+                      <span>Live Site</span>
                     </a>
                   )}
                   {proj.github && (
@@ -153,17 +176,22 @@ const Projects = () => {
                       href={proj.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition cursor-pointer"
+                      aria-label={`View ${proj.name} source on GitHub`}
+                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/10 text-blue-100 hover:text-white transition cursor-pointer"
                     >
                       <FontAwesomeIcon icon={faGithub} />
+                      <span>GitHub</span>
                     </a>
                   )}
-                  {proj.screenshots && (
+                  {proj.galleryId && (
                     <button
+                      type="button"
                       onClick={() => openModal(proj)}
-                      className="hover:text-blue-400 transition cursor-pointer"
+                      aria-label={`Preview ${proj.name} screenshots`}
+                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-blue-400/20 border border-white/10 hover:border-blue-300/40 text-blue-100 hover:text-cyan-200 transition cursor-pointer"
                     >
                       <FontAwesomeIcon icon={faEye} />
+                      <span>Screenshots</span>
                     </button>
                   )}
                 </div>
@@ -173,42 +201,16 @@ const Projects = () => {
         </div>
       </div>
 
-      <Dialog
-        open={isOpen}
-        onClose={() => setIsOpen(false)}
-        className="fixed inset-0 z-[100] flex items-center justify-center"
-      >
-        <div className="absolute inset-0 bg-black/70" />
-        <motion.div
-          initial={{ scale: 0.95, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          className="relative bg-blue-950/90 backdrop-blur-xl
-            border border-blue-800/60 rounded-2xl
-            p-5 w-full max-w-lg shadow-2xl"
-        >
-          <h3 className="text-lg mb-4 text-center text-white">
-            {selectedProject?.name}
-          </h3>
-          <Swiper navigation modules={[Navigation]} className="h-[70vh]">
-            {selectedProject?.screenshots?.map((src: string, i: number) => (
-              <SwiperSlide key={i} className="flex items-center justify-center">
-                <img
-                  src={src}
-                  alt={`Screenshot ${i + 1}`}
-                  className="max-h-full rounded-xl object-contain"
-                />
-              </SwiperSlide>
-            ))}
-          </Swiper>
-          <button
-            onClick={() => setIsOpen(false)}
-            className="mt-4 w-full py-2 rounded-lg
-              bg-blue-800 hover:bg-blue-600 transition text-white cursor-pointer"
-          >
-            Close
-          </button>
-        </motion.div>
-      </Dialog>
+      {isOpen && selectedProject?.galleryId && (
+        <Suspense fallback={null}>
+          <ProjectScreenshotModal
+            isOpen={isOpen}
+            onClose={() => setIsOpen(false)}
+            projectName={selectedProject.name}
+            galleryId={selectedProject.galleryId}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

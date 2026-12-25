@@ -5,14 +5,23 @@ import { faPhone } from "@fortawesome/free-solid-svg-icons";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
+const portholeBubbles = [
+  { left: "24%", top: "74%", yEnd: -72, xEnd: -8, duration: 3.6, delay: 0 },
+  { left: "38%", top: "82%", yEnd: -92, xEnd: 7, duration: 4.4, delay: 0.7 },
+  { left: "52%", top: "76%", yEnd: -68, xEnd: -5, duration: 3.9, delay: 1.4 },
+  { left: "64%", top: "85%", yEnd: -84, xEnd: 9, duration: 5.1, delay: 2.1 },
+  { left: "74%", top: "78%", yEnd: -76, xEnd: -6, duration: 4.2, delay: 2.8 },
+  { left: "32%", top: "88%", yEnd: -96, xEnd: 6, duration: 4.8, delay: 3.5 },
+];
+
 const About = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const socials = [
-    { icon: faPhone, link: "tel:+977-9818313576", gradient: "from-emerald-400 to-teal-500" },
-    { icon: faGithub, link: "https://github.com/amanshakya912", gradient: "from-violet-400 to-purple-500" },
-    { icon: faLinkedin, link: "https://linkedin.com/in/amanshakya912", gradient: "from-sky-400 to-blue-500" },
+    { icon: faPhone, link: "tel:+977-9818313576", gradient: "from-emerald-400 to-teal-500", label: "Call Aman Shakya" },
+    { icon: faGithub, link: "https://github.com/amanshakya912", gradient: "from-violet-400 to-purple-500", label: "GitHub profile" },
+    { icon: faLinkedin, link: "https://linkedin.com/in/amanshakya912", gradient: "from-sky-400 to-blue-500", label: "LinkedIn profile" },
   ];
 
   return (
@@ -71,6 +80,7 @@ const About = () => {
                 href={s.link}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={s.label}
                 whileHover={{ y: -4, scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 className={`w-11 h-11 rounded-full bg-gradient-to-br ${s.gradient}
@@ -109,29 +119,30 @@ const About = () => {
               <img
                 src={pfp}
                 alt="Aman Shakya"
+                loading="lazy"
                 className="w-full h-full object-cover"
               />
             </motion.div>
 
             {/* Floating bubbles around porthole */}
-            {[...Array(6)].map((_, i) => (
+            {portholeBubbles.map((bubble, i) => (
               <motion.div
                 key={i}
-                className="absolute w-2 h-2 rounded-full bg-cyan-300/60"
+                className="absolute w-2 h-2 rounded-full bg-cyan-300/60 pointer-events-none"
                 style={{
-                  left: `${20 + Math.random() * 60}%`,
-                  top: `${70 + Math.random() * 20}%`,
+                  left: bubble.left,
+                  top: bubble.top,
                 }}
                 animate={{
-                  y: [0, -60 - Math.random() * 40],
-                  x: [0, (Math.random() - 0.5) * 20],
+                  y: [0, bubble.yEnd],
+                  x: [0, bubble.xEnd],
                   opacity: [0, 0.8, 0],
                   scale: [0.5, 1, 0.3],
                 }}
                 transition={{
-                  duration: 3 + Math.random() * 3,
+                  duration: bubble.duration,
                   repeat: Infinity,
-                  delay: i * 0.7,
+                  delay: bubble.delay,
                   ease: "easeOut",
                 }}
               />
@@ -151,6 +162,7 @@ const About = () => {
                 href={s.link}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={s.label}
                 whileHover={{ y: -6, scale: 1.15 }}
                 whileTap={{ scale: 0.9 }}
                 className={`relative group`}

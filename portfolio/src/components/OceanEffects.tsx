@@ -91,6 +91,11 @@ export const OceanDivingCanvas = () => {
   }, []);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReducedMotion) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -698,7 +703,8 @@ export const OceanDivingCanvas = () => {
         const ry = 20 + i * 18 + Math.sin(frame * 0.015 + i) * 4;
         for (let x = 0; x <= w; x += 4) {
           const y = ry + Math.sin(x * 0.012 + frame * 0.02 + i * 1.8) * (5 - i * 1.2);
-          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
         }
         ctx.strokeStyle = `rgba(180, 230, 255, ${0.04 - i * 0.01})`;
         ctx.lineWidth = 1.5 - i * 0.4;
@@ -715,9 +721,24 @@ export const OceanDivingCanvas = () => {
       animationRef.current = requestAnimationFrame(animate);
     };
 
-    animate();
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (animationRef.current) {
+          cancelAnimationFrame(animationRef.current);
+          animationRef.current = null;
+        }
+      } else if (!animationRef.current) {
+        animationRef.current = requestAnimationFrame(animate);
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    if (!document.hidden) {
+      animate();
+    }
 
     return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('click', handleClick);
