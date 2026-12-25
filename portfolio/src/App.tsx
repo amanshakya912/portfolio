@@ -10,6 +10,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 import { OceanDivingCanvas, WaterRippleOverlay } from "./components/OceanEffects";
 import PrivacyPolicyOPBR from "./components/PrivacyPolicyOPBR";
+import NotFound from "./components/NotFound";
 
 const Home = () => (
   <>
@@ -108,7 +109,7 @@ const App = () => {
           <Route path="/privacy/opbr-companion" element={<PrivacyPolicyOPBR />} />
           <Route path="/privacy" element={<PrivacyPolicyOPBR />} />
           <Route path="/opbr-companion/privacy" element={<PrivacyPolicyOPBR />} />
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
       <ScrollToTopButton />
