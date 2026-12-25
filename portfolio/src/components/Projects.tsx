@@ -37,6 +37,11 @@ interface Project {
 const projects: Record<string, Project[]> = {
   "Personal Projects": [
     {
+      name: "OPBR Companion",
+      description: "A companion app for the game One Piece: Bounty Rush.",
+      website: "https://play.google.com/store/apps/details?id=com.adts.opbr_companion",
+    },
+    {
       name: "Online Auction System (MERN)",
       description: "An online auction platform implementing a price prediction algorithm.",
       website: "https://online-auction-system-tjot.vercel.app/",

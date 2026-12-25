@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
 const educationData = [
+  { year: "2083 - Ongoing", degree: "Master of Business Administration (MBA)", college: "Quest International College", location: "Gwarko, Lalitpur" },
   { year: "2082", degree: "Bachelor's in Computer Science & IT", college: "Academia International College", location: "Gwarko, Lalitpur" },
   { year: "2077", degree: "+2 in Science", college: "St. Xavier's School", location: "Jawalakhel, Lalitpur" },
   { year: "2074", degree: "S.E.E.", college: "Innovative English School", location: "Buddhanagar, Kathmandu" },
