@@ -92,6 +92,7 @@ const ProjectScreenshotModal = ({
         <button
           type="button"
           onClick={onClose}
+          title="Close screenshot preview"
           className="mt-4 w-full py-2.5 rounded-lg
             bg-blue-800 hover:bg-blue-700 transition text-white font-karla cursor-pointer"
         >

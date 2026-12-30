@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faDownload } from "@fortawesome/free-solid-svg-icons";
+import MomoIcon from "./MomoIcon";
 
 const HomeScreen = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -111,8 +112,9 @@ const HomeScreen = () => {
           className="flex gap-5 mt-6"
         >
           {[
-            { icon: faGithub, href: "https://github.com/amanshakya912", label: "GitHub profile" },
-            { icon: faLinkedin, href: "https://linkedin.com/in/amanshakya912", label: "LinkedIn profile" },
+            { icon: <FontAwesomeIcon icon={faGithub} className="text-sm" />, href: "https://github.com/amanshakya912", label: "GitHub profile", title: "GitHub" },
+            { icon: <FontAwesomeIcon icon={faLinkedin} className="text-sm" />, href: "https://linkedin.com/in/amanshakya912", label: "LinkedIn profile", title: "LinkedIn" },
+            { icon: <MomoIcon className="w-4 h-4" />, href: "https://buymemomo.com/adts912", label: "Support me on Buy Me a Momo", title: "Buy Me a Momo" },
           ].map((s, i) => (
             <motion.a
               key={i}
@@ -120,6 +122,7 @@ const HomeScreen = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={s.label}
+              title={s.title}
               whileHover={{ y: -3, scale: 1.15 }}
               whileTap={{ scale: 0.9 }}
               className="w-10 h-10 rounded-full bg-blue-950/15 backdrop-blur-sm
@@ -127,7 +130,7 @@ const HomeScreen = () => {
                 text-blue-950/60 hover:text-blue-950 hover:bg-blue-950/25
                 transition-colors duration-300 cursor-pointer"
             >
-              <FontAwesomeIcon icon={s.icon} className="text-sm" />
+              {s.icon}
             </motion.a>
           ))}
         </motion.div>
@@ -142,6 +145,7 @@ const HomeScreen = () => {
             href={resume}
             target="_blank"
             rel="noopener noreferrer"
+            title="View Resume"
             whileHover={{
               scale: 1.05,
               boxShadow: '0 0 40px rgba(34,211,238,0.3), 0 8px 30px rgba(0,0,0,0.2)',

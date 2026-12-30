@@ -65,6 +65,7 @@ const Header = () => {
       <div className="container mx-auto flex justify-between items-center px-5 py-3.5 md:py-4">
         <button
           type="button"
+          title="Scroll to top"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className={`text-2xl font-cormorant py-1 font-bold transition-colors cursor-pointer ${
             scrolled
@@ -86,6 +87,7 @@ const Header = () => {
                 to={`/#${item}`}
                 smooth
                 key={item}
+                title={`Go to ${item}`}
                 className={`px-4 py-1.5 rounded-full transition-all duration-200 cursor-pointer ${
                   scrolled
                     ? isActive
@@ -104,6 +106,7 @@ const Header = () => {
           type="button"
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isOpen}
+          title={isOpen ? "Close menu" : "Open menu"}
           className={`md:hidden text-2xl focus:outline-none z-50 p-1 cursor-pointer transition-colors ${
             isOpen || scrolled ? "text-white" : "text-blue-950"
           }`}
@@ -128,6 +131,7 @@ const Header = () => {
                 <HashLink
                   to={`/#${item}`}
                   smooth
+                  title={`Go to ${item}`}
                   onClick={() => setIsOpen(false)}
                   className={`inline-block px-6 py-2 rounded-full transition-colors cursor-pointer ${
                     isActive

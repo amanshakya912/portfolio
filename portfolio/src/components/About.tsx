@@ -1,9 +1,10 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import pfp from "../assets/UEoFR6mP.jpg";
+import pfp from "../assets/Aman Shakya.jpeg";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faPhone } from "@fortawesome/free-solid-svg-icons";
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
+import MomoIcon from "./MomoIcon";
 
 const portholeBubbles = [
   { left: "24%", top: "74%", yEnd: -72, xEnd: -8, duration: 3.6, delay: 0 },
@@ -14,14 +15,47 @@ const portholeBubbles = [
   { left: "32%", top: "88%", yEnd: -96, xEnd: 6, duration: 4.8, delay: 3.5 },
 ];
 
+type SocialItem = {
+  renderIcon: () => ReactNode;
+  link: string;
+  gradient: string;
+  label: string;
+  title?: string;
+};
+
 const About = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const socials = [
-    { icon: faPhone, link: "tel:+977-9818313576", gradient: "from-emerald-400 to-teal-500", label: "Call Aman Shakya" },
-    { icon: faGithub, link: "https://github.com/amanshakya912", gradient: "from-violet-400 to-purple-500", label: "GitHub profile" },
-    { icon: faLinkedin, link: "https://linkedin.com/in/amanshakya912", gradient: "from-sky-400 to-blue-500", label: "LinkedIn profile" },
+  const socials: SocialItem[] = [
+    {
+      renderIcon: () => <FontAwesomeIcon icon={faPhone} className="text-white text-lg" />,
+      link: "tel:+977-9818313576",
+      gradient: "from-emerald-400 to-teal-500",
+      label: "Call Aman Shakya",
+      title: "Phone",
+    },
+    {
+      renderIcon: () => <FontAwesomeIcon icon={faGithub} className="text-white text-lg" />,
+      link: "https://github.com/amanshakya912",
+      gradient: "from-violet-400 to-purple-500",
+      label: "GitHub profile",
+      title: "GitHub",
+    },
+    {
+      renderIcon: () => <FontAwesomeIcon icon={faLinkedin} className="text-white text-lg" />,
+      link: "https://linkedin.com/in/amanshakya912",
+      gradient: "from-sky-400 to-blue-500",
+      label: "LinkedIn profile",
+      title: "LinkedIn",
+    },
+    {
+      renderIcon: () => <MomoIcon className="w-5 h-5 text-white" />,
+      link: "https://buymemomo.com/adts912",
+      gradient: "from-amber-400 to-orange-500",
+      label: "Support me on Buy Me a Momo",
+      title: "Buy Me a Momo",
+    },
   ];
 
   return (
@@ -81,12 +115,13 @@ const About = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
+                title={s.title}
                 whileHover={{ y: -4, scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 className={`w-11 h-11 rounded-full bg-gradient-to-br ${s.gradient}
                   flex items-center justify-center shadow-lg`}
               >
-                <FontAwesomeIcon icon={s.icon} className="text-white text-lg" />
+                {s.renderIcon()}
               </motion.a>
             ))}
           </motion.div>
@@ -163,13 +198,14 @@ const About = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
+                title={s.title}
                 whileHover={{ y: -6, scale: 1.15 }}
                 whileTap={{ scale: 0.9 }}
-                className={`relative group`}
+                className="relative group"
               >
                 <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${s.gradient} opacity-0 group-hover:opacity-40 blur-xl transition-opacity duration-300`} />
                 <div className={`relative w-11 h-11 rounded-full bg-gradient-to-br ${s.gradient} flex items-center justify-center shadow-lg border border-white/10`}>
-                  <FontAwesomeIcon icon={s.icon} className="text-white text-lg" />
+                  {s.renderIcon()}
                 </div>
               </motion.a>
             ))}

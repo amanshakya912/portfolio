@@ -15,6 +15,7 @@ const PrivacyPolicyOPBR = () => {
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link
             to="/"
+            title="Back to Portfolio"
             className="flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-medium transition group"
           >
             <FontAwesomeIcon icon={faArrowLeft} className="transition-transform group-hover:-translate-x-1" />
@@ -177,7 +178,11 @@ const PrivacyPolicyOPBR = () => {
               <p><strong>Developer:</strong> Aman Shakya</p>
               <p>
                 <strong>Email:</strong>{" "}
-                <a href="mailto:amanshakya9912@gmail.com" className="text-cyan-400 hover:underline">
+                <a
+                  href="mailto:amanshakya9912@gmail.com"
+                  title="Send an email"
+                  className="text-cyan-400 hover:underline"
+                >
                   amanshakya9912@gmail.com
                 </a>
               </p>
@@ -187,6 +192,7 @@ const PrivacyPolicyOPBR = () => {
                   href="https://github.com/amanshakya912"
                   target="_blank"
                   rel="noopener noreferrer"
+                  title="GitHub profile"
                   className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition"
                 >
                   <FontAwesomeIcon icon={faGithub} />

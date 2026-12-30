@@ -5,6 +5,7 @@ import { faEnvelope, faMapMarkedAlt, faPhone } from "@fortawesome/free-solid-svg
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { motion } from "framer-motion";
 import { useForm, ValidationError } from "@formspree/react";
+import MomoIcon from "./MomoIcon";
 
 type FormDataState = {
   name: string;
@@ -125,6 +126,7 @@ const Contact = () => {
                 <button
                   type="submit"
                   disabled={state.submitting}
+                  title="Send message"
                   className="w-full py-2.5 rounded-lg cursor-pointer
                     bg-gradient-to-r from-cyan-500 to-blue-600
                     hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed
@@ -159,6 +161,7 @@ const Contact = () => {
             <InfoRow icon={faEnvelope}>
               <a
                 href="mailto:amanshakya9912@gmail.com"
+                title="Send an email"
                 className="hover:text-cyan-300 transition"
               >
                 amanshakya9912@gmail.com
@@ -167,6 +170,7 @@ const Contact = () => {
             <InfoRow icon={faPhone}>
               <a
                 href="tel:+9779818313576"
+                title="Call Aman Shakya"
                 className="hover:text-cyan-300 transition"
               >
                 +977-9818313576
@@ -177,17 +181,47 @@ const Contact = () => {
             <h3 className="text-xl font-semibold mt-8 text-blue-100">
               Find Me Online
             </h3>
-            <div className="flex justify-center md:justify-start gap-6 text-xl">
+            <div className="flex justify-center md:justify-start items-center gap-6 text-xl">
               <SocialLink
                 href="https://github.com/amanshakya912"
                 icon={faGithub}
                 label="GitHub profile"
+                title="GitHub"
               />
               <SocialLink
                 href="https://linkedin.com/in/amanshakya912"
                 icon={faLinkedin}
                 label="LinkedIn profile"
+                title="LinkedIn"
               />
+              <a
+                href="https://buymemomo.com/adts912"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Support me on Buy Me a Momo"
+                title="Buy Me a Momo"
+                className="hover:text-amber-300 transition"
+              >
+                <MomoIcon className="w-5 h-5" />
+              </a>
+            </div>
+
+            <div className="pt-2 flex justify-center md:justify-start">
+              <a
+                href="https://buymemomo.com/adts912"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Support me on Buy Me a Momo"
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full
+                  bg-gradient-to-r from-amber-400/15 to-orange-500/15
+                  hover:from-amber-400/25 hover:to-orange-500/25
+                  border border-amber-400/35 hover:border-amber-300/60
+                  text-amber-200 hover:text-white text-sm font-medium
+                  transition-all duration-300 cursor-pointer"
+              >
+                <MomoIcon className="w-4 h-4 text-amber-300" />
+                <span>Support My Work &mdash; Buy Me a Momo</span>
+              </a>
             </div>
           </motion.div>
         </div>
@@ -211,16 +245,19 @@ const SocialLink = ({
   href,
   icon,
   label,
+  title,
 }: {
   href: string;
   icon: IconProp;
   label: string;
+  title: string;
 }) => (
   <a
     href={href}
     target="_blank"
     rel="noopener noreferrer"
     aria-label={label}
+    title={title}
     className="hover:text-cyan-300 transition"
   >
     <FontAwesomeIcon icon={icon} />

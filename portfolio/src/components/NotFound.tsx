@@ -83,6 +83,7 @@ const NotFound = () => {
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link
             to="/"
+            title="Back to Portfolio"
             className="flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-medium transition group"
           >
             <FontAwesomeIcon
@@ -93,6 +94,7 @@ const NotFound = () => {
           </Link>
           <Link
             to="/"
+            title="Home"
             className="text-xl font-bold font-cormorant text-blue-100 hover:text-cyan-300 transition"
           >
             ADTS
@@ -213,6 +215,7 @@ const NotFound = () => {
                 >
                   <Link
                     to="/"
+                    title="Return to homepage"
                     className="inline-flex items-center gap-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold px-7 py-3 rounded-full border border-cyan-300/30 transition-all duration-300 relative overflow-hidden group"
                   >
                     <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
@@ -224,6 +227,7 @@ const NotFound = () => {
                 <motion.button
                   type="button"
                   onClick={() => navigate(-1)}
+                  title="Go to previous page"
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.97 }}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 hover:border-cyan-400/40 text-blue-100 hover:text-white transition-all duration-300 cursor-pointer"
@@ -250,6 +254,7 @@ const NotFound = () => {
                 key={section}
                 to={`/#${section}`}
                 smooth
+                title={`Go to ${section}`}
                 className="px-3.5 py-1 text-xs md:text-sm rounded-full bg-white/[0.04] hover:bg-cyan-400/15 border border-white/[0.08] hover:border-cyan-400/35 text-blue-200/80 hover:text-cyan-200 transition-all duration-200"
               >
                 {section}

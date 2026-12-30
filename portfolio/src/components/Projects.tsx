@@ -103,6 +103,7 @@ const Projects = () => {
             <button
               type="button"
               key={tab}
+              title={`View ${tab}`}
               onClick={() => setActiveTab(tab)}
               className={`relative px-4 py-2 text-lg transition-all cursor-pointer
                 ${
@@ -153,6 +154,7 @@ const Projects = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${proj.name} on Google Play`}
+                      title={`View ${proj.name} on Google Play`}
                       className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 hover:text-white transition cursor-pointer"
                     >
                       <FontAwesomeIcon icon={faGooglePlay} />
@@ -165,6 +167,7 @@ const Projects = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Open ${proj.name} live site`}
+                      title={`Open ${proj.name} live site`}
                       className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-cyan-400/20 border border-white/10 hover:border-cyan-400/35 text-blue-100 hover:text-cyan-200 transition cursor-pointer"
                     >
                       <FontAwesomeIcon icon={faExternalLink} />
@@ -177,6 +180,7 @@ const Projects = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${proj.name} source on GitHub`}
+                      title={`View ${proj.name} on GitHub`}
                       className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/10 text-blue-100 hover:text-white transition cursor-pointer"
                     >
                       <FontAwesomeIcon icon={faGithub} />
@@ -188,6 +192,7 @@ const Projects = () => {
                       type="button"
                       onClick={() => openModal(proj)}
                       aria-label={`Preview ${proj.name} screenshots`}
+                      title={`Preview ${proj.name} screenshots`}
                       className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-blue-400/20 border border-white/10 hover:border-blue-300/40 text-blue-100 hover:text-cyan-200 transition cursor-pointer"
                     >
                       <FontAwesomeIcon icon={faEye} />

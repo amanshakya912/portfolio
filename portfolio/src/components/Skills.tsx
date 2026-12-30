@@ -156,6 +156,7 @@ const Skills: React.FC = () => {
               <motion.button
                 type="button"
                 key={category}
+                title={`Show ${category}`}
                 onClick={() => setActiveCategory(category as keyof typeof skills)}
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.95 }}

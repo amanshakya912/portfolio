@@ -113,6 +113,7 @@ const Experience = () => {
                     <motion.div
                       whileHover={{ y: -4 }}
                       onClick={() => setOpen(isOpen ? null : index)}
+                      title={isOpen ? "Collapse details" : "View details"}
                       className="relative bg-white/[0.05] backdrop-blur-lg
                         border border-white/[0.1] rounded-2xl p-6
                         cursor-pointer hover:border-cyan-400/30
